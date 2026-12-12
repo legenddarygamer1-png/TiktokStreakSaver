@@ -11,7 +11,7 @@ jobs:
       - name: Install MAUI Android Workload
         run: dotnet workload install maui-android
       - name: Build 32-bit APK
-        run: dotnet publish src/TiktokStreakSaver/TiktokStreakSaver.csproj -f net9.0-android -c Release -r android-arm -p:TargetFrameworks=net9.0-android -p:AndroidPackageFormat=apk
+        run: dotnet publish src/TiktokStreakSaver/TiktokStreakSaver.csproj -f net9.0-android -c Release -r android-arm -p:TargetFrameworks=net9.0-android -p:AndroidPackageFormat=apk -p:AndroidKeyStore=false
       - uses: actions/upload-artifact@v5
         with:
           name: StreakSaver-32bit-APK
