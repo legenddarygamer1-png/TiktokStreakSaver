@@ -1,0 +1,18 @@
+name: Build 32-bit APK
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Install MAUI Workload
+        run: dotnet workload install maui-android
+      - name: Build 32-bit APK
+        run: dotnet publish src/TiktokStreakSaver/TiktokStreakSaver.csproj -f net9.0-android -c Release -r android-arm -p:AndroidPackageFormat=apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreakSaver-32bit-APK
+          path: src/TiktokStreakSaver/bin/Release/net9.0-android/android-arm/publish/*-Signed.apk
